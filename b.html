@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Battle Royale (With Sound & AI Waves)</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; background: #111; overflow: hidden; }
+    canvas { display: block; margin: auto; background: #222; border: 2px solid #444; }
+    #hud {
+      position: absolute;
+      top: 10px; left: 10px;
+      color: white;
+      font-family: sans-serif;
+      font-size: 18px;
+    }
+    #gameOver {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 32px;
+      color: red;
+      display: none;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+<canvas id="game" width="800" height="600"></canvas>
+<div id="hud">
+  Health: <span id="health">100</span> | Kills: <span id="kills">0</span> | Wave: <span id="wave">1</span>
+</div>
+<div id="gameOver">Game Over! Refresh to Play Again</div>
+
+<audio id="gun" src="https://www.soundjay.com/mechanical/sounds/gun-gunshot-01.mp3" preload="auto"></audio>
+<audio id="hit" src="https://www.soundjay.com/button/sounds/button-16.mp3" preload="auto"></audio>
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop preload="auto"></audio>
+
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const healthText = document.getElementById('health');
+const killsText = document.getElementById('kills');
+const waveText = document.getElementById('wave');
+const gameOverText = document.getElementById('gameOver');
+
+const gunSound = document.getElementById('gun');
+const hitSound = document.getElementById('hit');
+const music = document.getElementById('music');
+music.volume = 0.3;
+music.play();
+
+const keys = { w: false, a: false, s: false, d: false };
+const bullets = [];
+const enemies = [];
+
+let kills = 0;
+let wave = 1;
+let gameOver = false;
+let spawnRate = 3000;
+
+const player = {
+  x: 400, y: 300, r: 10,
+  speed: 3,
+  health: 100
+};
+
+let zone = {
+  x: 0, y: 0,
+  size: 800
+};
+
+function spawnEnemyWave(count) {
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * 2 * Math.PI;
+    const dist = Math.random() * 400 + 100;
+    const x = player.x + Math.cos(angle) * dist;
+    const y = player.y + Math.sin(angle) * dist;
+    enemies.push({ x, y, r: 10, alive: true, speed: 1.5 + wave * 0.1 });
+  }
+}
+
+function shootBullet(x, y) {
+  const angle = Math.atan2(y - player.y, x - player.x);
+  bullets.push({
+    x: player.x, y: player.y,
+    dx: Math.cos(angle) * 6,
+    dy: Math.sin(angle) * 6,
+    life: 60
+  });
+  gunSound.currentTime = 0;
+  gunSound.play();
+}
+
+function drawCircle(x, y, r, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function update() {
+  if (gameOver) return;
+
+  // Movement
+  if (keys.w) player.y -= player.speed;
+  if (keys.s) player.y += player.speed;
+  if (keys.a) player.x -= player.speed;
+  if (keys.d) player.x += player.speed;
+
+  // Bullets
+  for (let i = bullets.length - 1; i >= 0; i--) {
+    const b = bullets[i];
+    b.x += b.dx;
+    b.y += b.dy;
+    b.life--;
+    if (b.life <= 0) bullets.splice(i, 1);
+  }
+
+  // Enemies
+  for (let enemy of enemies) {
+    if (!enemy.alive) continue;
+    const dx = player.x - enemy.x;
+    const dy = player.y - enemy.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+
+    // Smarter AI
+    if (dist < 150) {
+      const angle = Math.atan2(dy, dx);
+      enemy.x += Math.cos(angle) * enemy.speed;
+      enemy.y += Math.sin(angle) * enemy.speed;
+    } else {
+      enemy.x += (Math.random() - 0.5) * 0.5;
+      enemy.y += (Math.random() - 0.5) * 0.5;
+    }
+
+    // Hit player
+    if (dist < player.r + enemy.r) {
+      player.health -= 0.3 + wave * 0.05;
+      if (player.health <= 0) {
+        player.health = 0;
+        gameOver = true;
+        gameOverText.style.display = 'block';
+        music.pause();
+      }
+    }
+  }
+
+  // Bullets hit enemies
+  for (let bullet of bullets) {
+    for (let enemy of enemies) {
+      if (!enemy.alive) continue;
+      const dx = bullet.x - enemy.x;
+      const dy = bullet.y - enemy.y;
+      if (Math.sqrt(dx * dx + dy * dy) < enemy.r + 3) {
+        enemy.alive = false;
+        hitSound.currentTime = 0;
+        hitSound.play();
+        kills++;
+      }
+    }
+  }
+
+  // Zone shrink
+  if (zone.size > 100) zone.size -= 0.05;
+
+  const half = zone.size / 2;
+  if (
+    player.x < canvas.width/2 - half ||
+    player.x > canvas.width/2 + half ||
+    player.y < canvas.height/2 - half ||
+    player.y > canvas.height/2 + half
+  ) {
+    player.health -= 0.2;
+    if (player.health <= 0) {
+      gameOver = true;
+      gameOverText.style.display = 'block';
+      music.pause();
+    }
+  }
+
+  healthText.textContent = Math.max(0, player.health.toFixed(0));
+  killsText.textContent = kills;
+  waveText.textContent = wave;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Safe Zone
+  ctx.strokeStyle = "cyan";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(
+    canvas.width / 2 - zone.size / 2,
+    canvas.height / 2 - zone.size / 2,
+    zone.size, zone.size
+  );
+
+  // Player
+  drawCircle(player.x, player.y, player.r, 'lime');
+
+  // Enemies
+  for (let enemy of enemies) {
+    if (enemy.alive) drawCircle(enemy.x, enemy.y, enemy.r, 'red');
+  }
+
+  // Bullets
+  for (let bullet of bullets) {
+    drawCircle(bullet.x, bullet.y, 3, 'yellow');
+  }
+}
+
+function gameLoop() {
+  update();
+  draw();
+  requestAnimationFrame(gameLoop);
+}
+
+// Wave timer
+setInterval(() => {
+  if (!gameOver) {
+    wave++;
+    spawnEnemyWave(3 + wave * 2);
+  }
+}, 15000);
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'w') keys.w = true;
+  if (e.key === 'a') keys.a = true;
+  if (e.key === 's') keys.s = true;
+  if (e.key === 'd') keys.d = true;
+});
+window.addEventListener('keyup', e => {
+  if (e.key === 'w') keys.w = false;
+  if (e.key === 'a') keys.a = false;
+  if (e.key === 's') keys.s = false;
+  if (e.key === 'd') keys.d = false;
+});
+canvas.addEventListener('click'), e => {
+  constrect
+};

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask AI - Single Page App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #c0dcf8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      width: 90%;
+      max-width: 600px;
+      background: #ceb9b9;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .chat-box {
+      border: 1px solid #dcc6c6;
+      border-radius: 5px;
+      padding: 10px;
+      height: 300px;
+      overflow-y: auto;
+      background: #fafafa;
+      margin-bottom: 10px;
+    }
+    .message {
+      margin: 10px 0;
+    }
+    .message.user {
+      text-align: right;
+      color: #2c7;
+    }
+    .message.ai {
+      text-align: left;
+      color: #07c;
+    }
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Ask AI Anything</h1>
+    <div class="chat-box" id="chat-box"></div>
+
+    <div class="input-area">
+      <input type="text" id="user-input" placeholder="Type your question..." />
+      <button onclick="askAI()">Ask</button>
+      <button onclick="startVoiceInput()">🎤</button>
+    </div>
+
+    <div class="controls">
+      <button onclick="clearChat()">🗑️ Clear Chat</button>
+    </div>
+  </div>
+
+  <script>
+    async function askAI() {
+      const input = document.getElementById('user-input');
+      const chatBox = document.getElementById('chat-box');
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      appendMessage(userText, 'user');
+      input.value = '';
+
+      appendMessage("Thinking...", 'ai');
+
+      try {
+        const response = await fetch('/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: userText })
+        });
+
+        const data = await response.json();
+        const aiReply = data.reply || "No response.";
+        chatBox.lastChild.remove();
+        appendMessage(aiReply, 'ai');
+      } catch (error) {
+        chatBox.lastChild.remove();
+        appendMessage("Error: Unable to contact AI.", 'ai');
+        console.error(error);
+      }
+    }
+
+    function appendMessage(text, sender) {
+      const chatBox = document.getElementById('chat-box');
+      const message = document.createElement('div');
+      message.className = `message ${sender}`;
+      message.textContent = text;
+      chatBox.appendChild(message);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      saveMessageToLocalStorage({ text, sender });
+    }
+
+    function startVoiceInput() {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById('user-input').value = transcript;
+        askAI();
+      };
+
+      recognition.onerror = function(event) {
+        alert('Voice recognition error: ' + event.error);
+      };
+    }
+
+    function saveMessageToLocalStorage(message) {
+      const messages = JSON.parse(localStorage.getItem('chatMessages') || '[]');
+      messages.push(message);
+      localStorage.setItem('chatMessages', JSON.stringify(messages));
+    }
+
+    function loadChatFromLocalStorage() {
+      const messages = JSON.parse(localStorage.getItem('chatMessages') || '[]');
+      messages.forEach(msg => appendMessage(msg.text, msg.sender));
+    }
+
+    function clearChat() {
+      localStorage.removeItem('chatMessages');
+      document.getElementById('chat-box').innerHTML = '';
+    }
+
+    window.onload = () => {
+      loadChatFromLocalStorage();
+    };
+  </script>
+  <br/>
+  <footer>
+        <div class="container">
+            <p>&copy; 2025 IndService. All rights reserved.</p>
+            <p>Website adheres to {Link: Guidelines for Indian Government Websites https://guidelines.india.gov.in/guidelines/} (GIGW).</p>
+        </div>
+    </footer>
+</body>
+</html>

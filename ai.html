@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saral Website - Home</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">IndService</h1>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="indservice.html">AI</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <section class="hero">
+    <h2>Welcome to Saral Website</h2>
+    <p>Simple. Fast. Responsive. Easy to Use.</p>
+    <div class="bkt">
+  <a href="aia.html" ><button><b>Ask AI Anything.........</b></button></a>
+</div>
+    <div class="aaa">
+  <h1>Image Size Reducer</h1>
+  <input type="file" id="upload" accept="image/*">
+  <button id="compressBtn" class="aaa">Compress & Download</button>
+  <p id="output"></p>
+  <canvas id="canvas" style="display:none;"></canvas>
+  <img id="preview" />
+</div>
+<div class="container">
+    <h1>Image Cropper</h1>
+    <input type="file" id="inputImage" accept="image/*">
+    <div>
+      <img id="image" style="max-width: 100%; display: none;">
+    </div>
+    <button id="cropButton">Crop & Download</button>
+  </div>
+
+  <script>
+    const upload = document.getElementById('upload');
+    const compressBtn = document.getElementById('compressBtn');
+    const canvas = document.getElementById('canvas');
+    const preview = document.getElementById('preview');
+    let imageFile = null;
+
+    upload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        alert("Please upload an image file.");
+        return;
+      }
+
+      imageFile = file;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        preview.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    compressBtn.addEventListener('click', () => {
+      if (!imageFile) {
+        alert("Please select an image first.");
+        return;
+      }
+
+      const img = new Image();
+      img.src = preview.src;
+      img.onload = function () {
+        const scale = 0.5; // 50% size reduction
+        const width = img.width * scale;
+        const height = img.height * scale;
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+
+        canvas.toBlob(blob => {
+          const newSize = (blob.size / 1024).toFixed(2);
+          document.getElementById('output').textContent = `Compressed size: ${newSize} KB`;
+          
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = 'compressed-image.jpg';
+          link.click();
+        }, 'image/jpeg', 0.6); // 0.6 is quality factor (0–1)
+      };
+    });
+    
+  </script>
+
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>For any queries, please contact our support team at 9999999999 or serviceplus[at]googlegroups[dot]com.</p>
+            <p>Working Hours: 24X7 Days (9:30 AM - 6:30 PM).</p>
+            <p>Address: NICSI, IT park, Near Shashtri Park Metro Station, Delhi.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IndService. All rights reserved.</p>
+            <p>Website adheres to {Link: Guidelines for Indian Government Websites https://guidelines.india.gov.in/guidelines/} (GIGW).</p>
+        </div>
+    </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

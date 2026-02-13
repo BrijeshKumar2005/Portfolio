@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saral Website - Home</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">IndService</h1>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ai.html">AI</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome to IndService Website</h2>
+    <p>Simple. Fast. Responsive. Easy to Use.</p>
+    <a href="services.html" class="btn">Explore Services</a>
+  </section>
+  <section id="login">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+                <div class="error-message" id="usernameError"></div>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+                <div class="error-message" id="passwordError"></div>
+
+                <button type="submit"><a href="services.html">Login</a></button>
+            </form>
+        </section>
+
+        <section id="register">
+            <h2>Register</h2>
+            <form id="registerForm">
+                <label for="regName">Full Name:</label>
+                <input type="text" id="regName" name="regName" required>
+                <div class="error-message" id="regNameError"></div>
+
+                <label for="regEmail">Email:</label>
+                <input type="email" id="regEmail" name="regEmail" required>
+                <div class="error-message" id="regEmailError"></div>
+
+                <label for="regMobile">Mobile Number:</label>
+                <input type="tel" id="regMobile" name="regMobile" pattern="[0-9]{10}" required>
+                <div class="error-message" id="regMobileError"></div>
+
+                <label for="regPassword">Password:</label>
+                <input type="password" id="regPassword" name="regPassword" required>
+                <p class="note">Password should be at least 9 characters with at least one special character, one numeric, one small case and one upper case letter.</p>
+                <div class="error-message" id="regPasswordError"></div>
+
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                <div class="error-message" id="confirmPasswordError"></div>
+
+                <input type="checkbox" id="terms" required> I agree to abide by the {Link: Terms of Use outlined by ServicePlus https://serviceonline.gov.in/citizenRegistration.html}.
+                <div class="error-message" id="termsError"></div>
+
+                <button type="submit"><a href="services.html">Register</a></button>
+            </form>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>For any queries, please contact our support team at 9999999999 or serviceplus[at]googlegroups[dot]com.</p>
+            <p>Working Hours: 24X7 Days (9:30 AM - 6:30 PM).</p>
+            <p>Address: NICSI, IT park, Near Shashtri Park Metro Station, Delhi.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 IndService. All rights reserved.</p>
+            <p>Website adheres to {Link: Guidelines for Indian Government Websites https://guidelines.india.gov.in/guidelines/} (GIGW).</p>
+        </div>
+    </footer>
+</body>
+</html>

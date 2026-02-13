@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body{
+            border: 20px;
+            background: #000;
+        }
+        table{
+            background-color: aqua;
+            border-radius: 5px;
+            margin-top: 100px;
+            
+        }
+        table input{
+            background-color: rgb(189, 241, 241);
+        }
+        select{
+            background-color: rgb(189, 241, 241);
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <table border="2">
+        <tr>
+       <th colspan="4"><h2>Registration Form</h2></th></tr>
+        <tr>
+            <th>Student Name</th>
+            <td>
+                <input type="text" required placeholder="First Name">
+            </td> 
+            <td>
+                <input type="text" required placeholder="Middle Name">
+            </td>
+            <td>
+                <input type="text" required placeholder="Last Name">
+            </td>
+        </tr>
+        <tr>
+            <th>Father's Name</th>
+            <td>
+                <input type="text" required placeholder="Enter your father's Name">
+            </td>
+            <th>Mother's Name</th>
+            <td>
+                <input type="text" required placeholder="Enter your mother's Name">
+            </td>
+        </tr>
+        <tr>
+            <th>Date of Birth</th>
+            <td><input type="date"></td>
+            <th>Gender</th>
+            <td>Male<input type="radio" name="gender" value="gender1">
+                Female<input type="radio" name="gender" value="gender2">
+            </td>
+        </tr>
+        <tr>
+            <th>Category</th>
+            <td>General<input type="radio" name="Category" value="Category1">
+                OBC<input type="radio" name="Category" value="Category2">
+                SC/ST<input type="radio" name="Category" value="Category3">
+            <th>Handicapped</th>
+            <td>Yes<input type="radio" name="Yes" value="Category1">
+                No<input type="radio" name="Yes" value="Category2">
+        </tr>
+        <tr>
+            <th>Ex-Serviceman</th>
+            <td>Yes<input type="radio" name="Yes" value="Category1">
+                No<input type="radio" name="Yes" value="Category2">
+            <th>EWS</th>
+            <td>Yes<input type="radio" name="Yes" value="Category1">
+                No<input type="radio" name="Yes" value="Category2">
+        </tr>
+        <tr>
+            <th>Email ID</th>
+            <td><input type="email"> </td>
+            <th>Mobile No.</th>
+            <td><input type="number"> </td>
+        </tr>
+        <tr>
+            <th>State</th>
+            <td>
+                <select required>
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chhattisgarh</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharastra</option>
+                    <option>Mnipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Odisha</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Tripura</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Uttarakhand</option>
+                    <option>West Bengal</option>
+                    <option>Andaman and Nicobar Islands</option>
+                    <option>Chandigarh</option>
+                    <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                    <option>Jammu and Kashmir</option>
+                    <option>Ladakh</option>
+                    <option>Lakshadweep</option>
+                    <option>Delhi</option>
+                    <option>Puducherry</option>
+                    <option selected>Select Your State</option>
+
+            </select>
+        </td>
+        <th>City</th>
+        <td>
+            <select>
+                <option>Ambala</option>
+                <option>Karnal</option>
+                <option>Panchula</option>
+                <option>Faridabad</option>
+                <option>Kurukshetra</option>
+                <option>Palwal</option>
+                <option>fatehabad</option>
+                <option>Yamuna Nagar</option>
+                <option>Jind</option>
+                <option>Bhiwani</option>
+                <option>Hisar</option>
+                <option>Sirsa</option>
+                <option>Rohtak</option>
+                <option>Charkhi Dadri</option>
+                <option>Jhajjar</option>
+                <option>Gurgaon</option>
+                <option>Nuh</option>
+                <option>Rewari</option>
+                <option>Mahedragarh</option>
+                <option>Panipat</option>
+                <option>Sonipat</option>
+                <option>Kaithal</option>
+                <option>Select any one</option>
+            </select>
+        </td>
+        </tr>
+        <tr>
+            <th>Upload Photo</th>
+            <td>
+                <input type="file" name="file" placeholder="Choose file">
+            </td>
+            <th>Upload Signature</th>
+            <td>
+                <input type="file" name="file" placeholder="Choose file">
+            </td>
+        </tr>
+        <tr>
+            <th>         </th>
+            <td colspan="3"><center> <input type="submit" value="submit"></center> </td>
+        </tr>
+
+    </table></center>
+</body>
+</html>
